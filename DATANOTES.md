@@ -32,10 +32,10 @@ Working notes on the data, the decisions taken.
 - **Volume** = quantity of goods sold, with price changes removed. This
   is the right base for asking whether a sector has really recovered.
 
-**Interview answer:** *"I used chained volume because it measures how many
+**answer:** I used chained volume because it measures how many
 things were sold, not how much money was taken. Money goes up with
 inflation; volume doesn't. That's why volume is the right measure for
-asking whether a sector has really recovered."*
+asking whether a sector has really recovered.
 
 ## 3. Why the index level, not the percentage change
 
@@ -44,9 +44,9 @@ asking whether a sector has really recovered."*
 - **Change** = how fast it is moving (e.g. +2.1% since last month). Not
   comparable to a baseline.
 
-**answer:** *"I used the index level, not the percentage change,
+**answer:** I used the index level, not the percentage change,
 because I need to know where each sector has landed, not how fast it's
-moving."*
+moving.
 
 ## 4. What "2019 = 100" means
 
@@ -66,9 +66,9 @@ used as its baseline (see §6).
 | Non-store retailing | ecommerce proxy (also includes market stalls) |
 | All retailing excluding automotive fuel | benchmark — "the average shop" |
 
-**answer:** *"Clothing and household goods are things people can
+**answer:** Clothing and household goods are things people can
 delay, food is the thing they can't, non-store is the online stand-in, and
-all-retail-excluding-fuel is the average to compare against."*
+all-retail-excluding-fuel is the average to compare against.
 
 ## 6. Each sector's own 2019 baseline, not a hard-coded 100
 
@@ -82,10 +82,10 @@ The sectors do **not** share the same 2019 base:
 | Predominantly food stores | 104.63 |
 | Textile, clothing and footwear stores | 103.01 |
 
-**answer:** *"Each sector's 2019 average differs (household goods
+**answer:** Each sector's 2019 average differs (household goods
 averaged 111, non-store 89), so I used each sector's own 2019 average as
 its baseline rather than assuming a common 100. Otherwise pre-existing
-differences would be mistaken for pandemic recovery."*
+differences would be mistaken for pandemic recovery.
 
 ## 7. Percentage change from own baseline, not raw index points
 
@@ -93,9 +93,9 @@ Because the baselines differ, raw index points would unfairly penalise
 high-baseline sectors. Falls and gaps are therefore expressed as a
 percentage of each sector's own baseline.
 
-**answer:** *"Because the sectors had different 2019 baselines
+**answer:** Because the sectors had different 2019 baselines
 (111 vs 89), I measured falls as a percentage of each sector's own
-baseline, so pre-existing differences don't distort the comparison."*
+baseline, so pre-existing differences don't distort the comparison.
 
 ## 8. Gold-layer metric definitions (decisions taken)
 
@@ -149,7 +149,7 @@ does the percentage maths.
 - `ROW_NUMBER() OVER (PARTITION BY sector ORDER BY dt DESC)` ranks months
   newest-first; keeping ranks 1–3 gives the three most recent months.
 
-## 12. Limitations to state openly
+## 12. Limitations 
 
 - **Great Britain only.** Northern Ireland is not in the dataset.
 - **Non-store retailing is a proxy.** It includes market stalls, not just

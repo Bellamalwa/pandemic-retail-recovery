@@ -2,7 +2,7 @@
 
 ## What this project is
 
-A small pipeline that pulls the ONS Retail Sales Index from the ONS Beta
+A pipeline that pulls the ONS Retail Sales Index from the ONS Beta
 API, cleans it and answers:
 
 Which retail sectors were hit hardest during the pandemic, and which
@@ -33,8 +33,8 @@ wrangling the ONS API themselves.
 ## Architecture
 
 The pipeline follows a medallion architecture (Bronze → Silver → Gold):
-
-ONS Beta API
+```text
+ONS Beta API 
 │ (01_extract_bronze.py)
 ▼
 ┌─────────────┐ raw CSV, untouched, version 45
@@ -47,11 +47,12 @@ ONS Beta API
 └─────────────┘ 2,285 rows
 │ (03_aggregate_gold.py)
 ▼
-┌─────────────┐ one row per sector, 8 columns
+┌─────────────┐    one row per sector, 8 columns
 │ GOLD │ baseline, pandemic low, latest, % fall,
-└─────────────┘ % change vs baseline, remaining gap
+└─────────────┘    % change vs baseline, remaining gap
 │ (04_chart.py)
 |output/recovery_chart.png
+```
 
 **Bronze** is the audit trail — the exact bytes the ONS returned. Every later
 layer can be rebuilt from it without calling the API again.
@@ -63,7 +64,7 @@ here; it is still one row per sector per month.
 **Gold** is the business-ready table. It answers the three sub-questions
 in eight columns, one row per sector.
 
-Each layer is a separate script, so you can re-run Gold without re-downloading
+Each layer is a separate script, so one can re-run Gold without re-downloading
 Bronze, or re-download Bronze without touching Silver.
 
 ## How it works
@@ -146,7 +147,7 @@ python src/04_chart.py
 ```
 
 ## PROJECT STRUCTURE 
-
+```text
 pandemic-retail-recovery/
 ├── src/
 │   ├── 01_extract_bronze.py      # ONS API → data/bronze/
@@ -164,6 +165,7 @@ pandemic-retail-recovery/
 ├── DATANOTES.md
 ├── scratch.ipynb
 └── requirements.txt
+```
 
 ### What I'd explore next
 
